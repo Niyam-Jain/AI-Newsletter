@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: newsletter-db
+    environment:
+      POSTGRES_USER: newsletter
+      POSTGRES_PASSWORD: newsletter
+      POSTGRES_DB: newsletter_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - newsletter-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U newsletter"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Newsletter Application
+  app:
+    build: .
+    container_name: newsletter-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://newsletter:newsletter@postgres:5432/newsletter_db
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY}
+      NEWS_API_KEY: ${NEWS_API_KEY}
+      FROM_EMAIL: ${FROM_EMAIL}
+      FROM_NAME: ${FROM_NAME:-AI Newsletter}
+      BASE_URL: ${BASE_URL:-http://localhost:8000}
+      DEBUG: ${DEBUG:-False}
+    ports:
+      - "8000:8000"
+    networks:
+      - newsletter-network
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  newsletter-network:
+    driver: bridge

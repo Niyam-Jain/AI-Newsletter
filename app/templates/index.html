@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Newsletter Platform - Stay Informed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .newsletters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .newsletter-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .newsletter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .newsletter-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #e0e7ff 0%, #cfd9ff 100%);
+        }
+
+        .newsletter-card h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .newsletter-card .icon {
+            font-size: 2rem;
+        }
+
+        .newsletter-card p {
+            color: #5a6c7d;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .newsletter-card input[type="checkbox"] {
+            display: none;
+        }
+
+        .subscription-form {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .frequency-options {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .frequency-option {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .frequency-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .frequency-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .frequency-option input[type="radio"] {
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .selected-count {
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .subscription-form {
+                padding: 25px;
+            }
+
+            .frequency-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📧 AI Newsletter Platform</h1>
+            <p class="subtitle">Stay informed with AI-curated news delivered to your inbox</p>
+        </header>
+
+        <div class="main-content">
+            <div id="message" class="message"></div>
+
+            <h2 class="section-title">Choose Your Newsletters</h2>
+
+            <div class="newsletters-grid" id="newslettersGrid">
+                <!-- Newsletters will be loaded here dynamically -->
+            </div>
+
+            <div class="selected-count" id="selectedCount">Select at least one newsletter to continue</div>
+
+            <div class="subscription-form">
+                <h2 class="section-title">Subscribe Now</h2>
+
+                <form id="subscriptionForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Delivery Frequency</label>
+                        <div class="frequency-options">
+                            <label class="frequency-option selected">
+                                <input type="radio" name="frequency" value="daily" checked>
+                                <div>
+                                    <strong>Daily</strong>
+                                    <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.8;">Every day at 1 PM</p>
+                                </div>
+                            </label>
+                            <label class="frequency-option">
+                                <input type="radio" name="frequency" value="weekly">
+                                <div>
+                                    <strong>Weekly</strong>
+                                    <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.8;">Every Monday at 1 PM</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Subscribe to Selected Newsletters
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by AI • Curated with Care • Delivered with Precision</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">© 2024 AI Newsletter Platform</p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedTopics = [];
+        let availableTopics = [];
+
+        // Newsletter icons and descriptions
+        const newsletterInfo = {
+            'sports': {
+                icon: '⚽',
+                description: 'Get the latest sports news, scores, and highlights from around the world. Covering football, basketball, tennis, and more.'
+            },
+            'world-news': {
+                icon: '🌍',
+                description: 'Stay updated with breaking news and important events from around the globe. International politics, economics, and society.'
+            },
+            'us-stocks': {
+                icon: '📈',
+                description: 'Track market movements, stock trends, and financial news. Essential insights for investors and market enthusiasts.'
+            }
+        };
+
+        // Load available topics
+        async function loadTopics() {
+            try {
+                const response = await fetch('/api/topics');
+                const topics = await response.json();
+                availableTopics = topics;
+                renderNewsletters(topics);
+            } catch (error) {
+                console.error('Error loading topics:', error);
+                showMessage('Failed to load newsletters. Please refresh the page.', 'error');
+            }
+        }
+
+        // Render newsletter cards
+        function renderNewsletters(topics) {
+            const grid = document.getElementById('newslettersGrid');
+            grid.innerHTML = '';
+
+            topics.forEach(topic => {
+                const info = newsletterInfo[topic.slug] || { icon: '📰', description: topic.description || 'Stay informed with this newsletter.' };
+
+                const card = document.createElement('div');
+                card.className = 'newsletter-card';
+                card.innerHTML = `
+                    <h3>
+                        <span class="icon">${info.icon}</span>
+                        ${topic.name}
+                    </h3>
+                    <p>${info.description}</p>
+                    <input type="checkbox" id="topic-${topic.slug}" value="${topic.slug}">
+                `;
+
+                card.addEventListener('click', () => toggleTopic(topic.slug, card));
+                grid.appendChild(card);
+            });
+        }
+
+        // Toggle topic selection
+        function toggleTopic(slug, card) {
+            const checkbox = card.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+
+            if (checkbox.checked) {
+                selectedTopics.push(slug);
+                card.classList.add('selected');
+            } else {
+                selectedTopics = selectedTopics.filter(t => t !== slug);
+                card.classList.remove('selected');
+            }
+
+            updateSelectedCount();
+        }
+
+        // Update selected count
+        function updateSelectedCount() {
+            const count = selectedTopics.length;
+            const countEl = document.getElementById('selectedCount');
+
+            if (count === 0) {
+                countEl.textContent = 'Select at least one newsletter to continue';
+                countEl.style.color = '#e74c3c';
+            } else if (count === 1) {
+                countEl.textContent = '1 newsletter selected';
+                countEl.style.color = '#667eea';
+            } else {
+                countEl.textContent = `${count} newsletters selected`;
+                countEl.style.color = '#667eea';
+            }
+        }
+
+        // Handle frequency selection
+        document.querySelectorAll('.frequency-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.frequency-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        // Handle form submission
+        document.getElementById('subscriptionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (selectedTopics.length === 0) {
+                showMessage('Please select at least one newsletter', 'error');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Subscribing...';
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                topic_slugs: selectedTopics,
+                frequency: document.querySelector('input[name="frequency"]:checked').value
+            };
+
+            try {
+                const response = await fetch('/api/subscribe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Determine message based on whether subscriptions were created or updated
+                    let message = '';
+                    if (data.subscribed_topics && data.subscribed_topics.length > 0) {
+                        // New subscriptions created
+                        const topics = data.subscribed_topics.join(', ');
+                        message = `Successfully subscribed to ${topics}! Welcome aboard, ${formData.name}! You'll receive newsletters at ${formData.email}.`;
+                    } else if (data.updated_topics && data.updated_topics.length > 0) {
+                        // Existing subscriptions updated
+                        const topics = data.updated_topics.join(', ');
+                        message = `You're already subscribed to ${topics}. Your subscription preferences have been updated!`;
+                    } else {
+                        // Fallback
+                        message = `Successfully subscribed! Welcome aboard, ${formData.name}!`;
+                    }
+
+                    showMessage(message, 'success');
+                    document.getElementById('subscriptionForm').reset();
+                    selectedTopics = [];
+                    document.querySelectorAll('.newsletter-card').forEach(card => card.classList.remove('selected'));
+                    updateSelectedCount();
+                } else {
+                    showMessage(data.detail || 'Subscription failed. Please try again.', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Network error. Please check your connection and try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Subscribe to Selected Newsletters';
+            }
+        });
+
+        // Show message
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = `message ${type}`;
+            messageEl.style.display = 'block';
+
+            // Scroll to top to show the message
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 8000);
+        }
+
+        // Load topics on page load
+        loadTopics();
+    </script>
+</body>
+</html>

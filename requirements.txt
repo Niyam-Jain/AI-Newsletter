@@ -1,0 +1,39 @@
+# Web Framework
+fastapi==0.115.0
+uvicorn[standard]==0.31.0
+pydantic==2.9.0
+pydantic-settings==2.5.0
+
+# Database
+sqlalchemy==2.0.35
+psycopg2-binary==2.9.9  # PostgreSQL adapter
+alembic==1.13.3  # Database migrations (optional but recommended)
+
+# Scheduling
+apscheduler==3.10.4
+
+# News Fetching
+feedparser==6.0.11  # RSS feed parsing
+requests==2.32.3  # HTTP requests for News API
+
+# LLM
+openai==1.51.2  # OpenAI API
+
+# Email
+sendgrid==6.11.0  # SendGrid email service
+
+# CLI
+click==8.1.7
+
+# Utilities
+python-dotenv==1.0.1  # Environment variable management
+python-multipart==0.0.12  # For form data handling
+
+# Optional: For better HTML cleaning
+bleach==6.1.0
+
+# Development (optional)
+pytest==8.3.3
+pytest-asyncio==0.24.0
+black==24.8.0
+flake8==7.1.1
